@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>人を動かす表現力診断</title>
+    <meta
+      name="description"
+      content="営業・提案・社内コミュニケーションで人を動かす表現力の傾向を診断します。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" id="app">
+      <section class="intro" id="intro">
+        <div class="brand-row" aria-label="診断カテゴリ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M8 27.5c5.6-7 12-10.2 24-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M11 12h18v18H11z" fill="none" stroke="currentColor" stroke-width="2"></path>
+              <path d="M18 23.5h8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span>Sales Communication Check</span>
+        </div>
+
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow">20問・約4分</p>
+            <h1>人を動かす表現力診断</h1>
+            <p class="lead">
+              営業・商談・プレゼンで、あなたの表現が「説明で終わる」のか、
+              「相手を本気にさせる」のかをシンプルに可視化します。
+            </p>
+            <button class="primary-button" id="startButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              診断をはじめる
+            </button>
+          </div>
+
+          <aside class="score-preview" aria-label="診断でわかること">
+            <div class="preview-line">
+              <span>診断の軸</span>
+              <strong>スピーカー型 / クローザー型</strong>
+            </div>
+            <div class="preview-bars" aria-hidden="true">
+              <span style="--bar: 82%"></span>
+              <span style="--bar: 62%"></span>
+              <span style="--bar: 74%"></span>
+              <span style="--bar: 48%"></span>
+            </div>
+            <p>
+              結果では、5つの表現タイプ別に特徴、課題、磨くべき項目、
+              個人・法人それぞれの導線を表示します。
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="quiz hidden" id="quiz" aria-live="polite">
+        <div class="quiz-top">
+          <div>
+            <p class="eyebrow" id="questionCounter">Question 1 / 20</p>
+            <h2 id="questionText"></h2>
+          </div>
+          <div class="progress-shell" aria-label="回答進捗">
+            <span class="progress-bar" id="progressBar"></span>
+          </div>
+        </div>
+
+        <div class="choices" role="group" aria-label="回答を選択">
+          <button class="choice-button" id="choiceA" type="button"></button>
+          <button class="choice-button" id="choiceB" type="button"></button>
+          <button class="choice-button" id="choiceC" type="button"></button>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="ghost-button" id="backButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            前の質問へ
+          </button>
+        </div>
+      </section>
+
+      <section class="result hidden" id="result" aria-live="polite">
+        <div class="result-header">
+          <p class="eyebrow">Your Result</p>
+          <h2 id="resultType"></h2>
+          <p id="resultSummary" class="lead"></p>
+        </div>
+
+        <div class="result-score" aria-label="スピーカー型とクローザー型の傾向">
+          <div>
+            <span>スピーカー傾向</span>
+            <strong id="speakerCount">0</strong>
+          </div>
+          <div>
+            <span>クローザー傾向</span>
+            <strong id="closerCount">0</strong>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <article>
+            <h3>特徴</h3>
+            <p id="resultFeature"></p>
+          </article>
+          <article>
+            <h3>課題</h3>
+            <p id="resultChallenge"></p>
+          </article>
+          <article>
+            <h3>磨くべき項目</h3>
+            <ul id="resultFocus"></ul>
+          </article>
+        </div>
+
+        <div class="cta-grid">
+          <a class="cta-card" id="personalCta" href="mailto:?subject=%E4%BA%BA%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E8%A1%A8%E7%8F%BE%E5%8A%9B%E8%A8%BA%E6%96%AD%E3%81%AE%E7%B5%90%E6%9E%9C">
+            <span class="cta-label">個人向けCTA</span>
+            <strong id="personalCtaText"></strong>
+          </a>
+          <a class="cta-card accent" id="businessCta" href="mailto:?subject=%E5%96%B6%E6%A5%AD%E7%A0%94%E4%BF%AE%E3%81%AE%E7%9B%B8%E8%AB%87">
+            <span class="cta-label">法人向けCTA</span>
+            <strong id="businessCtaText"></strong>
+          </a>
+        </div>
+
+        <div class="result-actions">
+          <button class="ghost-button" id="restartButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            もう一度診断する
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
